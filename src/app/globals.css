@@ -205,3 +205,18 @@
 @keyframes rcProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:600px){.rc-card{padding:26px 22px 22px}.rc-text{font-size:16.5px;line-height:1.75}.rc-chip{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){.rc-in,.rc-out{animation-duration:.01s}.rc-progress span{animation:none;transform:scaleX(1)}}
+/* Install app button + help modal */
+.install-btn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(12,59,46,.22);transition:.2s}
+.install-btn:hover{background:var(--green-2);transform:translateY(-1px)}
+.install-menu{display:none}
+.install-admin{width:100%;justify-content:center;background:#e5c98e;color:var(--green);border-radius:8px;box-shadow:none}
+.install-admin:hover{background:#f0d9a6}
+.admin-install{margin-top:14px;padding:14px 4px 0;border-top:1px solid rgba(255,255,255,.15)}
+.admin-install-float{position:fixed;inset-block-end:16px;inset-inline-end:16px;z-index:60}
+.admin-install-float .install-admin{width:auto;background:var(--green);color:#fff}
+.install-overlay{position:fixed;inset:0;z-index:200;background:rgba(10,25,20,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.install-modal{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:26px 24px 22px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.install-modal h3{margin:0 0 14px;font-size:18px;color:var(--green);display:flex;align-items:center;gap:8px;padding-inline-end:28px}
+.install-modal ol{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:14.5px;line-height:1.7}
+.install-close{position:absolute;inset-block-start:12px;inset-inline-end:12px;border:0;background:#eef2f0;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;cursor:pointer}
+@media(max-width:1000px){.install-menu{display:flex;width:100%;justify-content:center;padding:12px;border-radius:6px;margin-top:4px}.nav-actions .install-header{padding:8px;gap:0}.nav-actions .install-header span{display:none}}

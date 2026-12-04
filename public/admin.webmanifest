@@ -1,0 +1,49 @@
+{
+  "name": "Noon Admin — لوحة التحكم",
+  "short_name": "Noon Admin",
+  "description": "لوحة تحكم أكاديمية نون",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfdfb",
+  "theme_color": "#0c3b2e",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/admin",
+  "lang": "ar",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "الحجوزات",
+      "short_name": "الحجوزات",
+      "url": "/admin/bookings"
+    },
+    {
+      "name": "الرسائل",
+      "short_name": "الرسائل",
+      "url": "/admin/messages"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { adminNav } from "@/lib/admin-nav";
+import { InstallButton } from "@/components/install-button";
 
 export function AdminSidebar() {
   const pathname = usePathname();
@@ -26,6 +27,7 @@ export function AdminSidebar() {
             );
           })}
         </nav>
+        <div className="admin-install"><InstallButton ar variant="admin" app="admin" /></div>
       </aside>
     </>
   );

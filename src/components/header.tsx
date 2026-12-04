@@ -8,6 +8,7 @@ import { useLanguage } from "./language-provider";
 import { Logo } from "./logo";
 import { t } from "@/lib/content";
 import { useSiteSettings } from "@/lib/use-site-settings";
+import { InstallButton } from "./install-button";
 
 export function Header() {
   const { locale, setLocale, isArabic } = useLanguage();
@@ -21,8 +22,10 @@ export function Header() {
     <nav className={`main-nav ${open ? "nav-open" : ""}`} aria-label="Main navigation">
       {links.map(([href, label]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
       <Link href="/booking" className="mobile-book" onClick={() => setOpen(false)}>{c.book}</Link>
+      <InstallButton ar={locale === "ar"} variant="menu" />
     </nav>
     <div className="nav-actions">
+      <InstallButton ar={locale === "ar"} />
       <button className="language-button" onClick={() => setLocale(locale === "ar" ? "en" : "ar")} aria-label="Change language"><Globe2 size={17}/><span>{locale === "ar" ? "EN" : "العربية"}</span></button>
       <Link href={status === "authenticated" ? "/account" : "/login"} className="account-link" onClick={() => setOpen(false)}>
         <UserRound size={17}/><span>{status === "authenticated" ? session?.user?.name?.split(" ")[0] : (isArabic ? "حسابي" : "Account")}</span>
