@@ -16,7 +16,7 @@ export function Header() {
   const settings = useSiteSettings();
   const c = t[locale];
   const [open, setOpen] = useState(false);
-  const links = [["/", c.home], ["/#programs", c.programs], ...(settings.teachersVisible ? [["/teachers", c.teachers]] : []), ["/pricing", c.pricing], ["/about", c.about], ["/reviews", c.reviews], ["/contact", c.contact]];
+  const links = [["/", c.home], ["/#programs", c.programs], ...(settings.teachersVisible ? [["/teachers", c.teachers]] : []), ["/pricing", c.pricing], ["/about", c.about], ["/reviews", c.reviews], ["/blog", isArabic ? "المدونة" : "Blog"], ["/contact", c.contact]];
   return <header className="site-header"><div className="nav-shell">
     <Link href="/" className="logo-link"><Logo /></Link>
     <nav className={`main-nav ${open ? "nav-open" : ""}`} aria-label="Main navigation">
