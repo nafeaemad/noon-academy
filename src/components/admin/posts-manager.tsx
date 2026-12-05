@@ -27,7 +27,7 @@ const empty = {
   contentAr: "",
   contentEn: "",
   coverImageUrl: "",
-  published: false,
+  published: true,
 };
 
 function slugify(s: string) {
@@ -45,6 +45,7 @@ export function PostsManager() {
   const [form, setForm] = useState(empty);
   const [error, setError] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
+  const [notice, setNotice] = useState("");
 
   function load() {
     fetch("/api/admin/posts").then((r) => r.json()).then(setRows);
@@ -86,6 +87,7 @@ export function PostsManager() {
       return;
     }
     setEditingId(null);
+    setNotice(form.published ? "تم الحفظ — المقال منشور وظاهر للزوار في المدونة." : "تم الحفظ كمسودة — مش هيظهر للزوار إلا بعد تفعيل «منشور».");
     load();
   }
 
@@ -113,6 +115,7 @@ export function PostsManager() {
           )}
         </div>
 
+        {notice && editingId === null && <div className="status-message success">{notice}</div>}
         {editingId !== null && (
           <form className="admin-panel" onSubmit={submit}>
             <div className="admin-toolbar" style={{ marginBottom: 10 }}>
@@ -171,7 +174,7 @@ export function PostsManager() {
               <div className="field">
                 <label className="toggle-row">
                   <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} />
-                  منشور (ظاهر للزوار)
+                  منشور (ظاهر للزوار) — لو مش معلّم هيتحفظ كمسودة ومش هيظهر
                 </label>
               </div>
             </div>
@@ -210,7 +213,7 @@ export function PostsManager() {
                     <td>
                       <div className="admin-actions">
                         {p.published && (
-                          <a className="btn-mini" href={`/blog/${p.slug}`} target="_blank" rel="noreferrer">
+                          <a className="btn-mini" href={`/blog/${encodeURIComponent(p.slug)}`} target="_blank" rel="noreferrer">
                             <Eye size={12} />
                           </a>
                         )}

@@ -3,8 +3,14 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { posts } from "@/db/schema";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const { slug: raw } = await params;
+  let slug = raw;
+  try {
+    slug = decodeURIComponent(raw);
+  } catch {}
   try {
     const rows = await db
       .select()

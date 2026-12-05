@@ -3,6 +3,8 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { posts } from "@/db/schema";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const rows = await db

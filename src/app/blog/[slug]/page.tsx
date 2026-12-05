@@ -7,7 +7,17 @@ import { BlogPostPage } from "@/components/blog-post-page";
 
 export const dynamic = "force-dynamic";
 
-async function getPost(slug: string) {
+function decodeSlug(raw: string) {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+async function getPost(rawSlug: string) {
+  // Arabic slugs arrive percent-encoded in the URL.
+  const slug = decodeSlug(rawSlug);
   const rows = await db
     .select()
     .from(posts)

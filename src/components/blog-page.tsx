@@ -23,7 +23,7 @@ export function BlogPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/posts")
+    fetch("/api/posts", { cache: "no-store" })
       .then((r) => r.json())
       .then((rows) => setPosts(Array.isArray(rows) ? rows : []))
       .finally(() => setLoading(false));
@@ -57,7 +57,7 @@ export function BlogPage() {
           ) : (
             <div className="blog-grid">
               {posts.map((p) => (
-                <Link href={`/blog/${p.slug}`} className="blog-card" key={p.id}>
+                <Link href={`/blog/${encodeURIComponent(p.slug)}`} className="blog-card" key={p.id}>
                   {p.coverImageUrl && <img src={p.coverImageUrl} alt={isArabic ? p.titleAr : p.titleEn} />}
                   <div className="blog-card-body">
                     <small>{new Intl.DateTimeFormat(locale === "ar" ? "ar" : "en", { year: "numeric", month: "long", day: "numeric" }).format(new Date(p.createdAt))}</small>
