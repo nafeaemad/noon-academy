@@ -1,9 +1,9 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookOpen, ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useLanguage } from "./language-provider";
 import { PageHero } from "./page-hero";
+import { BlogCard } from "./blog-card";
 
 type PostSummary = {
   id: number;
@@ -17,8 +17,7 @@ type PostSummary = {
 };
 
 export function BlogPage() {
-  const { isArabic, locale } = useLanguage();
-  const Arrow = isArabic ? ArrowUpLeft : ArrowUpRight;
+  const { isArabic } = useLanguage();
   const [posts, setPosts] = useState<PostSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,17 +56,7 @@ export function BlogPage() {
           ) : (
             <div className="blog-grid">
               {posts.map((p) => (
-                <Link href={`/blog/${encodeURIComponent(p.slug)}`} className="blog-card" key={p.id}>
-                  {p.coverImageUrl && <img src={p.coverImageUrl} alt={isArabic ? p.titleAr : p.titleEn} />}
-                  <div className="blog-card-body">
-                    <small>{new Intl.DateTimeFormat(locale === "ar" ? "ar" : "en", { year: "numeric", month: "long", day: "numeric" }).format(new Date(p.createdAt))}</small>
-                    <h3>{isArabic ? p.titleAr : p.titleEn}</h3>
-                    <p>{isArabic ? p.excerptAr : p.excerptEn}</p>
-                    <span className="text-link">
-                      {isArabic ? "اقرأ المزيد" : "Read more"} <Arrow size={15} />
-                    </span>
-                  </div>
-                </Link>
+                <BlogCard p={p} key={p.id} />
               ))}
             </div>
           )}

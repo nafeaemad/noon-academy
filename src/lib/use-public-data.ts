@@ -141,3 +141,18 @@ export function useReviews() {
   }, []);
   return { data };
 }
+
+export type DbPostSummary = {
+  id: number;
+  slug: string;
+  titleAr: string;
+  titleEn: string;
+  excerptAr: string;
+  excerptEn: string;
+  coverImageUrl: string | null;
+  createdAt: string;
+};
+
+export function usePosts() {
+  return usePublicList<DbPostSummary>("/api/posts", 60000);
+}
