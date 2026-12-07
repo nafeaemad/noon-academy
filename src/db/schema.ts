@@ -310,3 +310,11 @@ export const discounts = pgTable("discounts", {
   sort: integer("sort").notNull().default(0),
   active: boolean("active").notNull().default(true),
 });
+
+// Images the admin can replace at any time (e.g. the home-page hero photo).
+export const siteImages = pgTable("site_images", {
+  key: varchar("key", { length: 40 }).primaryKey(),
+  mime: varchar("mime", { length: 40 }).notNull(),
+  data: text("data").notNull(), // base64
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});

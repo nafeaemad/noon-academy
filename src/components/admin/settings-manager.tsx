@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Save } from "lucide-react";
+import { SiteImagesManager } from "./site-images-manager";
 
 type Settings = {
   whatsapp: string;
@@ -62,6 +63,8 @@ export function SettingsManager() {
         <span className="section-label">التواصل والإشعارات</span>
         <h1>إعدادات التواصل معنا</h1>
         <p>رقم الواتساب والإيميل ووقت الرد اللي بيظهروا في صفحة &quot;تواصل معنا&quot; وفي الفوتر وزرار الواتساب العائم في كل صفحات الموقع.</p>
+
+        <SiteImagesManager />
 
         {loading ? (
           <div className="admin-empty">جاري التحميل...</div>
