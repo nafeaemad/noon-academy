@@ -238,3 +238,13 @@
 .blog-article p{font-size:16.5px;line-height:2.05}
 .blog-article-cover{max-height:380px}
 @media(max-width:720px){.blog-article{padding:22px 18px;border-radius:12px}.blog-article p{font-size:16px}.blog-grid{grid-template-columns:1fr}}
+
+/* Hero: verse card (Arabic + English) and lowered "Live learning" card */
+.mini-card{top:112px}
+.verse-card>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.verse-card .verse-ar{font-family:"Amiri","Traditional Arabic","Scheherazade New",Tahoma,serif;font-size:21px;line-height:1.7;color:var(--green);text-align:start;direction:rtl}
+.verse-card .verse-en{font-size:12.5px;color:#4c5b56;line-height:1.5}
+.verse-card small{margin-top:2px}
+@media(max-width:720px){.verse-card .verse-ar{font-size:18px}.verse-card .verse-en{font-size:12px}}
+.verse-card>div{flex:1;align-items:center;text-align:center}
+.verse-card .verse-ar{text-align:center}
